@@ -1,0 +1,4 @@
+[paths]
+csv_drift_dir = "/data/data/com.termux/files/home/projects/csv-drift"
+sql_profile_dir = "/data/data/com.termux/files/home/projects/sql-profile"
+notify_script = "/data/data/com.termux/files/home/projects/csv-drift/scripts/notify_fail.sh"

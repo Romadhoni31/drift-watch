@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drift-watch"
+version = "0.1.0"
+description = "Unified Termux runner and status aggregator for csv-drift and sql-profile"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+web = ["flask>=3.0"]
+
+[project.scripts]
+drift-watch = "drift_watch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
