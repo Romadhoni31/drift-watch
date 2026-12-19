@@ -27,6 +27,7 @@ def collect_status(
     csv_drift_dir: Path,
     sql_profile_dir: Path,
     tick_replay_dir: Path | None = None,
+    sheet_lint_dir: Path | None = None,
 ) -> dict[str, Any]:
     csv_report = _load_json(csv_drift_dir / "reports" / "latest.json")
     sql_report = _load_json(sql_profile_dir / "reports" / "diff.json")
@@ -35,11 +36,17 @@ def collect_status(
         if tick_replay_dir is not None
         else None
     )
+    sheet_report = (
+        _load_json(sheet_lint_dir / "reports" / "latest.json")
+        if sheet_lint_dir is not None
+        else None
+    )
 
     sources = {
         "csv-drift": _source_entry(csv_report),
         "sql-profile": _source_entry(sql_report),
         "tick-replay": _source_entry(tick_report),
+        "sheet-lint": _source_entry(sheet_report),
     }
 
     codes = [s["exit_code"] for s in sources.values()]

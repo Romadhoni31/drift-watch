@@ -2,4 +2,5 @@
 csv_drift_dir = "/data/data/com.termux/files/home/projects/csv-drift"
 sql_profile_dir = "/data/data/com.termux/files/home/projects/sql-profile"
 tick_replay_dir = "/data/data/com.termux/files/home/projects/tick-replay"
+sheet_lint_dir = "/data/data/com.termux/files/home/projects/sheet-lint"
 notify_script = "/data/data/com.termux/files/home/projects/csv-drift/scripts/notify_fail.sh"

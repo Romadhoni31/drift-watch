@@ -18,6 +18,7 @@ def _load_config(cfg_path: Path) -> dict[str, str]:
         "csv_drift_dir": paths.get("csv_drift_dir", str(Path.home() / "projects/csv-drift")),
         "sql_profile_dir": paths.get("sql_profile_dir", str(Path.home() / "projects/sql-profile")),
         "tick_replay_dir": paths.get("tick_replay_dir", str(Path.home() / "projects/tick-replay")),
+        "sheet_lint_dir": paths.get("sheet_lint_dir", str(Path.home() / "projects/sheet-lint")),
         "notify_script": paths.get("notify_script", ""),
     }
 
@@ -28,6 +29,7 @@ def cmd_status(args: argparse.Namespace) -> int:
         Path(cfg["csv_drift_dir"]),
         Path(cfg["sql_profile_dir"]),
         Path(cfg["tick_replay_dir"]),
+        Path(cfg["sheet_lint_dir"]),
     )
 
     if args.output:
@@ -65,7 +67,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="drift-watch")
     sub = p.add_subparsers(dest="command", required=True)
 
-    st = sub.add_parser("status", help="Agregasi status csv-drift, sql-profile & tick-replay")
+    st = sub.add_parser("status", help="Agregasi status csv-drift, sql-profile, tick-replay & sheet-lint")
     st.add_argument("--config", default="config/targets.toml")
     st.add_argument("--output", help="Simpan ringkasan JSON")
     st.add_argument("--notify", action="store_true")
