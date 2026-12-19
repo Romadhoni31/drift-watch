@@ -15,21 +15,31 @@ def _load_json(path: Path) -> dict[str, Any] | None:
         return {"status": "WARN", "error": f"unreadable JSON: {path}"}
 
 
-def collect_status(csv_drift_dir: Path, sql_profile_dir: Path) -> dict[str, Any]:
+def _source_entry(report: dict[str, Any] | None) -> dict[str, Any]:
+    return {
+        "present": report is not None,
+        "status": (report or {}).get("status", "MISSING"),
+        "exit_code": int((report or {}).get("exit_code", 0)),
+    }
+
+
+def collect_status(
+    csv_drift_dir: Path,
+    sql_profile_dir: Path,
+    tick_replay_dir: Path | None = None,
+) -> dict[str, Any]:
     csv_report = _load_json(csv_drift_dir / "reports" / "latest.json")
     sql_report = _load_json(sql_profile_dir / "reports" / "diff.json")
+    tick_report = (
+        _load_json(tick_replay_dir / "reports" / "latest.json")
+        if tick_replay_dir is not None
+        else None
+    )
 
     sources = {
-        "csv-drift": {
-            "present": csv_report is not None,
-            "status": (csv_report or {}).get("status", "MISSING"),
-            "exit_code": int((csv_report or {}).get("exit_code", 0)),
-        },
-        "sql-profile": {
-            "present": sql_report is not None,
-            "status": (sql_report or {}).get("status", "MISSING"),
-            "exit_code": int((sql_report or {}).get("exit_code", 0)),
-        },
+        "csv-drift": _source_entry(csv_report),
+        "sql-profile": _source_entry(sql_report),
+        "tick-replay": _source_entry(tick_report),
     }
 
     codes = [s["exit_code"] for s in sources.values()]
