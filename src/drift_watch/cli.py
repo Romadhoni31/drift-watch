@@ -62,6 +62,10 @@ def cmd_serve(args: argparse.Namespace) -> int:
     app = create_app(
         csv_drift_dir=Path(cfg["csv_drift_dir"]),
         sql_profile_dir=Path(cfg["sql_profile_dir"]),
+        tick_replay_dir=Path(cfg["tick_replay_dir"]),
+        sheet_lint_dir=Path(cfg["sheet_lint_dir"]),
+        schema_check_dir=Path(cfg["schema_check_dir"]),
+        reconcile_csv_dir=Path(cfg["reconcile_csv_dir"]),
         status_cache=cache_path,
     )
     app.run(host=args.host, port=args.port, debug=False)
