@@ -14,11 +14,14 @@ from .collector import collect_status
 def _load_config(cfg_path: Path) -> dict[str, str]:
     data = tomllib.loads(cfg_path.read_text(encoding="utf-8"))
     paths = data.get("paths") or {}
+    home = str(Path.home())
     return {
-        "csv_drift_dir": paths.get("csv_drift_dir", str(Path.home() / "projects/csv-drift")),
-        "sql_profile_dir": paths.get("sql_profile_dir", str(Path.home() / "projects/sql-profile")),
-        "tick_replay_dir": paths.get("tick_replay_dir", str(Path.home() / "projects/tick-replay")),
-        "sheet_lint_dir": paths.get("sheet_lint_dir", str(Path.home() / "projects/sheet-lint")),
+        "csv_drift_dir": paths.get("csv_drift_dir", f"{home}/projects/csv-drift"),
+        "sql_profile_dir": paths.get("sql_profile_dir", f"{home}/projects/sql-profile"),
+        "tick_replay_dir": paths.get("tick_replay_dir", f"{home}/projects/tick-replay"),
+        "sheet_lint_dir": paths.get("sheet_lint_dir", f"{home}/projects/sheet-lint"),
+        "schema_check_dir": paths.get("schema_check_dir", f"{home}/projects/schema-check"),
+        "reconcile_csv_dir": paths.get("reconcile_csv_dir", f"{home}/projects/reconcile-csv"),
         "notify_script": paths.get("notify_script", ""),
     }
 
@@ -30,6 +33,8 @@ def cmd_status(args: argparse.Namespace) -> int:
         Path(cfg["sql_profile_dir"]),
         Path(cfg["tick_replay_dir"]),
         Path(cfg["sheet_lint_dir"]),
+        Path(cfg["schema_check_dir"]),
+        Path(cfg["reconcile_csv_dir"]),
     )
 
     if args.output:
@@ -67,7 +72,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="drift-watch")
     sub = p.add_subparsers(dest="command", required=True)
 
-    st = sub.add_parser("status", help="Agregasi status csv-drift, sql-profile, tick-replay & sheet-lint")
+    st = sub.add_parser("status", help="Agregasi status seluruh tool di suite")
     st.add_argument("--config", default="config/targets.toml")
     st.add_argument("--output", help="Simpan ringkasan JSON")
     st.add_argument("--notify", action="store_true")
@@ -75,7 +80,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sv = sub.add_parser("serve", help="Jalankan dashboard Flask (/ & /status)")
     sv.add_argument("--config", default="config/targets.toml")
-    sv.add_argument("--cache", default="reports/status.json", help="Path cache status.json")
+    sv.add_argument("--cache", default="reports/status.json")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8085)
     sv.set_defaults(func=cmd_serve)

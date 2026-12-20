@@ -28,25 +28,24 @@ def collect_status(
     sql_profile_dir: Path,
     tick_replay_dir: Path | None = None,
     sheet_lint_dir: Path | None = None,
+    schema_check_dir: Path | None = None,
+    reconcile_csv_dir: Path | None = None,
 ) -> dict[str, Any]:
-    csv_report = _load_json(csv_drift_dir / "reports" / "latest.json")
-    sql_report = _load_json(sql_profile_dir / "reports" / "diff.json")
-    tick_report = (
-        _load_json(tick_replay_dir / "reports" / "latest.json")
-        if tick_replay_dir is not None
-        else None
-    )
-    sheet_report = (
-        _load_json(sheet_lint_dir / "reports" / "latest.json")
-        if sheet_lint_dir is not None
-        else None
-    )
-
     sources = {
-        "csv-drift": _source_entry(csv_report),
-        "sql-profile": _source_entry(sql_report),
-        "tick-replay": _source_entry(tick_report),
-        "sheet-lint": _source_entry(sheet_report),
+        "csv-drift": _source_entry(_load_json(csv_drift_dir / "reports" / "latest.json")),
+        "sql-profile": _source_entry(_load_json(sql_profile_dir / "reports" / "diff.json")),
+        "tick-replay": _source_entry(
+            _load_json(tick_replay_dir / "reports" / "latest.json") if tick_replay_dir else None
+        ),
+        "sheet-lint": _source_entry(
+            _load_json(sheet_lint_dir / "reports" / "latest.json") if sheet_lint_dir else None
+        ),
+        "schema-check": _source_entry(
+            _load_json(schema_check_dir / "reports" / "latest.json") if schema_check_dir else None
+        ),
+        "reconcile-csv": _source_entry(
+            _load_json(reconcile_csv_dir / "reports" / "latest.json") if reconcile_csv_dir else None
+        ),
     }
 
     codes = [s["exit_code"] for s in sources.values()]
